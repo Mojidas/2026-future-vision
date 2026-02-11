@@ -9,4 +9,9 @@ export default defineConfig({
       "gts-central-library/styles.css": "gts-central-library/styles",
     },
   },
+  server: {
+    host: "0.0.0.0",
+    port: 5000,
+    allowedHosts: true,
+  },
 });
