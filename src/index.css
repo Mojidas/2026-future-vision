@@ -2,24 +2,3 @@
 @import "gts-central-library/styles.css";
 
 
-@font-face {
-  font-display: swap;
-  font-family: adineue PRO;
-  font-style: normal;
-  font-weight: 400;
-  src: url(https://esm.glass.adidas.com/@adl/brand-adidas-asset-fonts@2.7.0/dist/adineuePRO-Regular.woff2)
-      format("woff2"),
-    url(https://esm.glass.adidas.com/@adl/brand-adidas-asset-fonts@2.7.0/dist/adineuePRO-Regular.woff)
-      format("woff");
-}
-
-@font-face {
-  font-display: swap;
-  font-family: adineue PRO;
-  font-style: normal;
-  font-weight: 700;
-  src: url(https://esm.glass.adidas.com/@adl/brand-adidas-asset-fonts@2.7.0/dist/adineuePRO-Bold.woff2)
-      format("woff2"),
-    url(https://esm.glass.adidas.com/@adl/brand-adidas-asset-fonts@2.7.0/dist/adineuePRO-Bold.woff)
-      format("woff");
-}

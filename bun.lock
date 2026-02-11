@@ -6,7 +6,7 @@
       "name": "gts-component-playground-template",
       "dependencies": {
         "@tailwindcss/postcss": "^4.1.18",
-        "gts-central-library": "0.1.0",
+        "gts-central-library": "0.1.1",
         "react": "^19.2.0",
         "react-dom": "^19.2.0",
         "tailwindcss": "^4.1.18",
@@ -396,7 +396,7 @@
 
     "graceful-fs": ["graceful-fs@4.2.11", "", {}, "sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ=="],
 
-    "gts-central-library": ["gts-central-library@0.1.0", "", { "dependencies": { "@base-ui/react": "^1.0.0", "class-variance-authority": "^0.7.1", "clsx": "^2.1.1", "motion": "^12.33.0" }, "peerDependencies": { "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0" } }, "sha512-6IfA59ytUYVe5YGbDRjaymcLHlZsiqBfU5Z4L0Jhaokctkjy9M2BOA7B4FVTQvREvZtp/yMCxsP7aE3uNiZg1Q=="],
+    "gts-central-library": ["gts-central-library@0.1.1", "", { "dependencies": { "@base-ui/react": "^1.0.0", "class-variance-authority": "^0.7.1", "clsx": "^2.1.1", "motion": "^12.33.0" }, "peerDependencies": { "react": "^18.0.0 || ^19.0.0", "react-dom": "^18.0.0 || ^19.0.0" } }, "sha512-zYzYV7XIvtm/nCjC63hu5rvWGnwi20+/chqnAa8HYiGg39nv6HW56MhDUqNXF6fqa9CCtZZQNVhmEEAp9RfdGA=="],
 
     "has-flag": ["has-flag@4.0.0", "", {}, "sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ=="],
 
