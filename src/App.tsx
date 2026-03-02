@@ -1,3 +1,5 @@
+import { Button } from "gts-central-library";
+
 const quickChecks = [
   "Semantic colors and spacing feel right",
   "Hover and focus states are visible and consistent",
@@ -29,18 +31,12 @@ function App() {
                 Prototype Workspace
               </h2>
               <div className="flex gap-3 max-sm:w-full max-sm:flex-col">
-                <button
-                  type="button"
-                  className="rounded-none border border-border bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-foreground/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
+                <Button variant="primary-small" showArrow={false}>
                   Primary Action
-                </button>
-                <button
-                  type="button"
-                  className="rounded-none border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
+                </Button>
+                <Button variant="secondary-small" showArrow={false}>
                   Secondary Action
-                </button>
+                </Button>
               </div>
             </div>
             <div className="mt-6 grid min-h-[320px] place-items-center border border-dashed border-border bg-background/70 p-8 text-center">
