@@ -3,6 +3,8 @@ name: gts-design-system-integration
 description: Integrate and implement apps and screens using gts-central-library tokens, styles, and components. Use when adding the design system to Vite, Next.js, Lovable, or React apps; migrating from shadcn or parallel token systems; setting up Tailwind v4 with GTS css; implementing configurator-style layouts; or troubleshooting token/theme/style mismatches.
 ---
 
+**This project**: For Vite setup and GTS token reference, see `.cursor/rules/gts-setup.mdc` and `gts-styling.mdc`. Rules contain the canonical setup; use this skill for migrations, Next.js, Lovable, or configurator patterns.
+
 # GTS Design System Integration
 
 ## Quick Workflow

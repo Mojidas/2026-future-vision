@@ -1,0 +1,42 @@
+---
+description: Vite + GTS CSS setup and import order
+globs:
+  - "src/main.tsx"
+  - "src/index.css"
+  - "vite.config.ts"
+alwaysApply: false
+---
+
+# GTS Setup (Vite + React)
+
+## index.css
+
+Must contain only:
+
+```css
+@import "tailwindcss";
+```
+
+## main.tsx
+
+Import order (strict):
+
+```ts
+import "./index.css";
+import "gts-central-library/styles.css";
+```
+
+Import `gts-central-library/styles.css` exactly once at app root.
+
+## vite.config.ts
+
+If duplicate React/runtime issues occur, add:
+
+```ts
+resolve: { dedupe: ["react", "react-dom"] }
+```
+
+## Do Not
+
+- Import GTS css from multiple routes or components
+- Use `@tailwind base; @tailwind components; @tailwind utilities;` (Tailwind v4 uses `@import "tailwindcss"`)

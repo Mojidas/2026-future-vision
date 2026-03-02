@@ -40,3 +40,7 @@ import "gts-central-library/styles.css";
 - `bun run dev`
 - `bun run build`
 - `bun run lint`
+
+## Skills
+
+Use `gts-library-workflows` only when modifying the gts-central-library repo itself.

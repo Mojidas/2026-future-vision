@@ -1,73 +1,54 @@
-# React + TypeScript + Vite
+# GTS Component Playground Template
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + Vite + Tailwind CSS v4 prototype template for quickly building and testing UI ideas with adidas GTS design tokens.
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This template uses `gts-central-library` for shared styles and semantic color tokens. Build and test UI component ideas without setup friction—Tailwind v4 and GTS styles are preconfigured.
 
-## React Compiler
+## Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Framework**: React 19 with TypeScript
+- **Build Tool**: Vite 7
+- **Styling**: Tailwind CSS v4 with PostCSS, plus GTS Central Library tokens
+- **Package Manager**: bun
 
-## Expanding the ESLint configuration
+## Quick Start
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+bun install
+bun run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Dev server runs on `http://0.0.0.0:5000`. Build with `bun run build`, lint with `bun run lint`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Project Structure
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+| File | Purpose |
+|------|---------|
+| `src/main.tsx` | App entry; imports CSS and mounts React |
+| `src/index.css` | Global styles (`@import "tailwindcss"`) |
+| `src/App.tsx` | Main application component |
+| `vite.config.ts` | Vite config (dev server port 5000, GTS alias) |
+
+## Cursor + Figma
+
+This template is optimized for Cursor-driven design-to-code workflows:
+
+1. **Enable Figma MCP** – Connect the Figma MCP server for design context and screenshots.
+2. **Provide Figma URLs** – Use format `https://figma.com/design/:fileKey/:name?node-id=X-Y`.
+3. **AI guidance** – `AGENTS.md` and `.cursor/rules/` define project conventions.
+
+## Example Prompts
+
+- "Implement this Figma design: [URL]"
+- "Add a prototype screen for [feature]"
+- "Create a component matching this Figma frame: [URL]"
+
+## Design System
+
+Follow GTS rules in `AGENTS.md`:
+
+- Use semantic classes: `bg-background`, `text-foreground`, `border-border`, `ring-ring`
+- Implement desktop-first, then complete a responsive/mobile pass
+- Do not add external UI kits (shadcn, MUI, Chakra, etc.)

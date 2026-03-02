@@ -98,6 +98,8 @@ Download any assets (images, icons, SVGs) returned by the Figma MCP server.
 
 Translate the Figma output into this project's framework, styles, and conventions.
 
+**This project**: Design system is `gts-central-library`. Place components in `src/components/`. Map Figma tokens to GTS semantic classes. See `.cursor/rules/prototype-design-workflow.mdc` and `gts-styling.mdc`.
+
 **Key principles:**
 
 - Treat the Figma MCP output (typically React + Tailwind) as a representation of design and behavior, not as final code style
