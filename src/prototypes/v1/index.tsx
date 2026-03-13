@@ -6,7 +6,7 @@ const quickChecks = [
   "Desktop layout still reads clearly on mobile",
 ];
 
-function App() {
+export function PrototypeV1() {
   return (
     <div className="min-h-screen bg-muted text-foreground">
       <main className="mx-auto grid max-w-[1200px] grid-cols-[2fr_1fr] gap-8 px-10 py-10 max-lg:grid-cols-1 max-lg:px-6 max-lg:py-6">
@@ -74,5 +74,3 @@ function App() {
     </div>
   );
 }
-
-export default App;
