@@ -49,14 +49,16 @@ export default function AppLayout() {
 
       <Sidebar open={sidebarOpen} onClose={onClose} />
 
-      <div className={`ml-0 md:ml-56 ${isMobile ? 'pt-14' : 'pt-0'}`}>
-        <Suspense fallback={
-          <div className="flex items-center justify-center min-h-screen text-foreground/40 text-sm">
-            Loading...
-          </div>
-        }>
-          <Outlet />
-        </Suspense>
+      <div className={`md:pl-56 ${isMobile ? 'pt-14' : 'pt-0'}`}>
+        <div className="max-w-[760px] mx-auto px-10 py-10 max-lg:px-6 max-lg:py-6">
+          <Suspense fallback={
+            <div className="flex items-center justify-center min-h-[400px] text-foreground/40 text-sm">
+              Loading...
+            </div>
+          }>
+            <Outlet />
+          </Suspense>
+        </div>
       </div>
     </div>
   )

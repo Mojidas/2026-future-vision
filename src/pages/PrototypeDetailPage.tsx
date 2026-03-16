@@ -28,7 +28,7 @@ export default function PrototypeDetailPage() {
   const { slug, status, description, body } = prototype
 
   return (
-    <main className="max-w-[760px] px-10 py-10 max-lg:px-6 max-lg:py-6">
+    <main>
       <header className="border border-border bg-background p-8 ring-1 ring-ring/20 max-lg:p-6 mb-6">
         <div className="flex items-start justify-between gap-4">
           <div>

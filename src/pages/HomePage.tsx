@@ -5,7 +5,7 @@ const page = home[0]
 
 export default function HomePage() {
   return (
-    <main className="max-w-[760px] px-10 py-10 max-lg:px-6 max-lg:py-6">
+    <main>
       <header className="mb-6">
         <p className="text-xs font-semibold tracking-[0.18em] uppercase text-foreground/40 mb-2">
           adidas GTS
