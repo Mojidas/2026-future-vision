@@ -5,7 +5,7 @@ import { execFileSync } from "child_process";
 import type { Plugin } from "vite";
 
 function runVelite() {
-  execFileSync("bunx", ["velite", "build"], { stdio: "inherit" });
+  execFileSync("npx", ["velite", "build"], { stdio: "inherit" });
 }
 
 function velitePlugin(): Plugin {
