@@ -17,10 +17,19 @@ Minimal patterns for this template. For full guide, use a global React performan
 - `Promise.all()` for independent fetches—never sequential await when parallel possible
 - Defer await into branches where actually used
 
-## Composition
+## Composition & Hooks
 
 - Prefer compound components for flexible, composable UI (e.g. `Card.Header`, `Card.Body`, `Card.Footer`)
 - Use context for shared state within compound groups; keep API surface small
+- When extracting reusable behavior, create shared hooks in `src/hooks` (e.g. `useIsMobile`) instead of defining ad‑hoc hooks inline in components
+- Prefer using an existing shared hook over adding new inline `useState` / `useEffect` logic when the behavior already exists
+
+## State Management
+
+- For simple, isolated bits of state, `useState` is fine
+- When state grows complex (multiple related values, branching transitions, or action types), prefer `useReducer` over many `useState` calls
+- Model reducer state around a single cohesive domain object instead of scattered primitives
+- Keep reducer logic pure and colocate it with the component or hook that owns the behavior (e.g. `useXyz` with an internal reducer)
 
 ## Re-renders
 

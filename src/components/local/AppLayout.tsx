@@ -1,30 +1,8 @@
-import { Suspense, useState, useCallback, useEffect } from 'react'
+import { Suspense, useState, useCallback } from 'react'
 import { Outlet } from 'react-router'
-import Sidebar from './Sidebar'
-
-const MOBILE_BREAKPOINT = 768
-
-function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < MOBILE_BREAKPOINT)
-
-  useEffect(() => {
-    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
-    const handler = () => setIsMobile(mql.matches)
-    handler()
-    mql.addEventListener('change', handler)
-    return () => mql.removeEventListener('change', handler)
-  }, [])
-
-  return isMobile
-}
-
-function MenuIcon() {
-  return (
-    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-    </svg>
-  )
-}
+import Sidebar from './Sidebar.tsx'
+import { MenuIcon } from './MenuIcon.tsx'
+import { useIsMobile } from '../../hooks/useIsMobile'
 
 export default function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
