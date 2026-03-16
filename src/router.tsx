@@ -1,16 +1,22 @@
 import { lazy } from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router'
-import HubPage from './pages/HubPage'
+import AppLayout from './components/local/AppLayout'
+import HomePage from './pages/HomePage'
 
 const PrototypeDetailPage = lazy(() => import('./pages/PrototypeDetailPage'))
 const PrototypePage = lazy(() => import('./pages/PrototypePage'))
 const DocPage = lazy(() => import('./pages/DocPage'))
 
 const router = createBrowserRouter([
-  { path: '/', element: <HubPage /> },
-  { path: '/prototype/:name', element: <PrototypeDetailPage /> },
+  {
+    element: <AppLayout />,
+    children: [
+      { path: '/', element: <HomePage /> },
+      { path: '/prototype/:name', element: <PrototypeDetailPage /> },
+      { path: '/docs/:slug', element: <DocPage /> },
+    ],
+  },
   { path: '/prototype/:name/run', element: <PrototypePage /> },
-  { path: '/docs/:slug', element: <DocPage /> },
 ])
 
 export default function Router() {

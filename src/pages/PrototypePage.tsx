@@ -3,8 +3,8 @@ import { Link, useParams } from 'react-router'
 
 const PROTOTYPES: Record<string, React.LazyExoticComponent<() => React.ReactElement>> = {
   v1: lazy(() => import('../prototypes/v1/index').then((m) => ({ default: m.PrototypeV1 }))),
-  'product-grid': lazy(() => import('../prototypes/product-grid/index').then((m) => ({ default: m.PrototypeProductGrid }))),
-  'size-selector': lazy(() => import('../prototypes/size-selector/index').then((m) => ({ default: m.PrototypeSizeSelector }))),
+  v2: lazy(() => import('../prototypes/v2/index').then((m) => ({ default: m.PrototypeV2 }))),
+  v3: lazy(() => import('../prototypes/v3/index').then((m) => ({ default: m.PrototypeV3 }))),
 }
 
 export default function PrototypePage() {

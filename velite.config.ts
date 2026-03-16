@@ -2,6 +2,14 @@ import { defineConfig, s } from 'velite'
 
 export default defineConfig({
   collections: {
+    home: {
+      name: 'Home',
+      pattern: 'index.md',
+      schema: s.object({
+        title: s.string(),
+        body: s.raw(),
+      }),
+    },
     prototypes: {
       name: 'Prototype',
       pattern: 'prototypes/*.md',

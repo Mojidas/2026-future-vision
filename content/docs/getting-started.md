@@ -6,25 +6,25 @@ order: 1
 
 # Getting Started
 
-This template supports multiple independent prototypes, a hub page to launch them, and documentation pages driven by Markdown files.
+This microsite uses versioned prototypes (v1, v2, v3…). The Documentation section includes the project Brief, User journeys, and design notes for each version.
 
 ## Adding a New Prototype
 
-1. **Create the content file** — add `content/prototypes/<name>.md` with frontmatter:
+1. **Create the content file** — add `content/prototypes/v<n>.md` with frontmatter:
 
    ```md
    ---
-   name: My Prototype
+   name: v4
    description: What this prototype explores.
    status: draft
-   order: 2
+   order: 4
    ---
    ```
 
-2. **Create the component** — add `src/prototypes/<name>/index.tsx` with a named export:
+2. **Create the component** — add `src/prototypes/v<n>/index.tsx` with a named export:
 
    ```tsx
-   export function PrototypeName() {
+   export function PrototypeV4() {
      return <div>Your prototype here</div>
    }
    ```
@@ -34,11 +34,11 @@ This template supports multiple independent prototypes, a hub page to launch the
    ```ts
    const PROTOTYPES = {
      v1: lazy(() => import('../prototypes/v1/index').then(m => ({ default: m.PrototypeV1 }))),
-     myname: lazy(() => import('../prototypes/myname/index').then(m => ({ default: m.PrototypeName }))),
+     v4: lazy(() => import('../prototypes/v4/index').then(m => ({ default: m.PrototypeV4 }))),
    }
    ```
 
-The hub card appears automatically once the content file exists.
+The sidebar entry appears automatically once the content file exists.
 
 ## Status Values
 
@@ -48,4 +48,4 @@ The hub card appears automatically once the content file exists.
 
 ## Adding Documentation
 
-Add `.md` files to `content/docs/` with frontmatter (`title`, `order`) and a markdown body. They appear automatically in the hub's Docs section.
+Add `.md` files to `content/docs/` with frontmatter (`title`, `order`) and a markdown body. They appear automatically in the Documentation section.
