@@ -9,6 +9,16 @@ const STATUS_CLASSES = {
   draft: 'border-border text-foreground/55',
   archived: 'border-border text-foreground/40',
 }
+const STAGE_LABELS = {
+  backlog: 'Backlog',
+  'kicked-off': 'Kicked off',
+  'concept-freeze': 'Concept Freeze',
+}
+const PRIORITY_CLASSES = {
+  High: 'bg-rose-100 text-rose-700',
+  Medium: 'bg-amber-100 text-amber-700',
+  Low: 'bg-sky-100 text-sky-700',
+}
 
 export default function ProjectPage() {
   const { slug } = useParams<{ slug: string }>()
@@ -65,14 +75,40 @@ export default function ProjectPage() {
               <p className="mt-2 text-sm font-semibold text-foreground">{project.owner}</p>
             </div>
             <div className="border border-border px-4 py-3">
-              <p className="text-xs uppercase tracking-[0.14em] text-foreground/35">Prototypes</p>
-              <p className="mt-2 text-2xl font-semibold text-foreground">{projectPrototypes.length}</p>
+              <p className="text-xs uppercase tracking-[0.14em] text-foreground/35">Stage</p>
+              <p className="mt-2 text-sm font-semibold text-foreground">{STAGE_LABELS[project.stage]}</p>
             </div>
             <div className="border border-border px-4 py-3">
-              <p className="text-xs uppercase tracking-[0.14em] text-foreground/35">Docs</p>
-              <p className="mt-2 text-2xl font-semibold text-foreground">{projectDocs.length}</p>
+              <p className="text-xs uppercase tracking-[0.14em] text-foreground/35">Resources</p>
+              <p className="mt-2 text-2xl font-semibold text-foreground">{projectResources.length}</p>
             </div>
           </div>
+        </div>
+
+        <div className="mt-6 flex flex-wrap gap-2 border-t border-border pt-6">
+          {(project.statusLabels ?? []).map((label) => (
+            <span key={label} className="border border-border bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-700">
+              {label}
+            </span>
+          ))}
+          {(project.assignees ?? []).map((assignee) => (
+            <span key={assignee} className="border border-border bg-sky-100 px-2.5 py-1 text-xs font-medium text-sky-700">
+              {assignee}
+            </span>
+          ))}
+          {project.priority ? (
+            <span className={`border border-border px-2.5 py-1 text-xs font-medium ${PRIORITY_CLASSES[project.priority]}`}>
+              {project.priority}
+            </span>
+          ) : null}
+          {project.note ? (
+            <span className="border border-amber-200 bg-yellow-100 px-2.5 py-1 text-xs font-medium text-amber-900">
+              {project.note}
+            </span>
+          ) : null}
+          {!project.statusLabels?.length && !project.assignees?.length && !project.priority && !project.note ? (
+            <span className="text-sm text-foreground/50">No extra metadata attached.</span>
+          ) : null}
         </div>
       </header>
 
