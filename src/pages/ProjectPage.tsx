@@ -31,6 +31,23 @@ export default function ProjectPage() {
   const projectDocs = [...docs]
     .filter((doc) => doc.project === project.slug)
     .sort((a, b) => a.order - b.order)
+  const projectResources = [
+    ...projectPrototypes.map((prototype) => ({
+      type: 'prototype' as const,
+      slug: prototype.slug,
+      title: prototype.name,
+      description: prototype.description,
+      order: prototype.order,
+      status: prototype.status,
+    })),
+    ...projectDocs.map((doc) => ({
+      type: 'doc' as const,
+      slug: doc.slug,
+      title: doc.title,
+      description: doc.description,
+      order: doc.order,
+    })),
+  ].sort((a, b) => b.order - a.order)
 
   return (
     <main className="space-y-6">
@@ -65,68 +82,56 @@ export default function ProjectPage() {
 
       <section className="space-y-4">
         <header>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground/35">Prototypes</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground/35">Resources</p>
         </header>
         <div className="border border-border bg-background ring-1 ring-ring/20">
-          {(projectPrototypes.length > 0 ? projectPrototypes : []).map((prototype) => (
+          {projectResources.map((resource) => (
             <article
-              key={prototype.slug}
-              className="flex flex-col gap-5 border-b border-border px-8 py-6 last:border-b-0 max-lg:px-6 lg:flex-row lg:items-start lg:justify-between"
+              key={`${resource.type}-${resource.slug}`}
+              className="group relative flex flex-col gap-5 border-b border-border px-8 py-6 transition-colors last:border-b-0 hover:bg-foreground/3 max-lg:px-6 lg:flex-row lg:items-start lg:justify-between"
             >
-              <div className="min-w-0 flex-1">
+              <Link
+                to={resource.type === 'prototype' ? `/prototype/${resource.slug}` : `/docs/${resource.slug}`}
+                aria-label={`Open ${resource.type === 'prototype' ? 'prototype' : 'doc'} ${resource.title}`}
+                className="absolute inset-0"
+              />
+
+              <div className="pointer-events-none relative z-10 min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-3">
-                  <Link
-                    to={`/prototype/${prototype.slug}`}
-                    className="text-lg font-semibold tracking-tight text-foreground hover:text-foreground/75"
-                  >
-                    {prototype.name}
-                  </Link>
-                  <span className={`border px-2 py-1 text-xs font-medium ${STATUS_CLASSES[prototype.status]}`}>
-                    {STATUS_LABELS[prototype.status]}
+                  <span className="border border-border px-2 py-1 text-xs font-medium text-foreground/55">
+                    {resource.type === 'prototype' ? 'Prototype' : 'Doc'}
                   </span>
+                  {resource.type === 'prototype' ? (
+                    <span className={`border px-2 py-1 text-xs font-medium ${STATUS_CLASSES[resource.status]}`}>
+                      {STATUS_LABELS[resource.status]}
+                    </span>
+                  ) : null}
                 </div>
-                <p className="mt-3 max-w-2xl text-sm leading-6 text-foreground/70">{prototype.description}</p>
+
+                <div className="mt-3">
+                  <p className="text-lg font-semibold tracking-tight text-foreground transition-colors group-hover:text-foreground/75">
+                    {resource.title}
+                  </p>
+                  {resource.description ? (
+                    <p className="mt-2 max-w-2xl text-sm leading-6 text-foreground/70">{resource.description}</p>
+                  ) : null}
+                </div>
               </div>
 
-              <div className="flex shrink-0 gap-3">
-                <Link to={`/prototype/${prototype.slug}`}>
-                  <Button variant="secondary-small" showArrow={false}>
-                    View Notes
-                  </Button>
-                </Link>
-                <Link to={`/prototype/${prototype.slug}/run`}>
-                  <Button variant="primary-small" showArrow={false}>
-                    Launch
-                  </Button>
-                </Link>
+              <div className="relative z-20 flex shrink-0 gap-3 lg:self-center">
+                {resource.type === 'prototype' ? (
+                  <Link to={`/prototype/${resource.slug}/run`}>
+                    <Button variant="primary-small" showArrow={false}>
+                      Launch
+                    </Button>
+                  </Link>
+                ) : null}
               </div>
             </article>
           ))}
 
-          {projectPrototypes.length === 0 ? (
-            <div className="px-8 py-6 text-sm text-foreground/55 max-lg:px-6">No prototypes attached yet.</div>
-          ) : null}
-        </div>
-      </section>
-
-      <section className="space-y-4">
-        <header>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground/35">Documentation</p>
-        </header>
-        <div className="border border-border bg-background ring-1 ring-ring/20">
-          {projectDocs.map((doc) => (
-            <Link
-              key={doc.slug}
-              to={`/docs/${doc.slug}`}
-              className="block border-b border-border px-8 py-5 transition-colors last:border-b-0 hover:bg-foreground/3 max-lg:px-6"
-            >
-              <p className="text-base font-semibold text-foreground">{doc.title}</p>
-              {doc.description ? <p className="mt-2 text-sm text-foreground/65">{doc.description}</p> : null}
-            </Link>
-          ))}
-
-          {projectDocs.length === 0 ? (
-            <div className="px-8 py-6 text-sm text-foreground/55 max-lg:px-6">No documentation attached yet.</div>
+          {projectResources.length === 0 ? (
+            <div className="px-8 py-6 text-sm text-foreground/55 max-lg:px-6">No resources attached yet.</div>
           ) : null}
         </div>
       </section>

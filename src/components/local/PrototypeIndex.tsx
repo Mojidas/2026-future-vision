@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { Button } from 'gts-central-library'
 import type { projects as projectCollection, prototypes as prototypeCollection } from '@content'
 
 type Prototype = (typeof prototypeCollection)[number]
@@ -52,29 +53,37 @@ export default function PrototypeIndex({
 
       <section className="space-y-4">
         {projects.map((project) => (
-          <section key={project.slug} className="border border-border bg-background ring-1 ring-ring/20">
-            <header className="border-b border-border px-8 py-5 max-lg:px-6">
-              <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground/35">Project</p>
-                  <h2 className="mt-1 text-xl font-semibold tracking-tight text-foreground">{project.title}</h2>
-                  <p className="mt-2 max-w-2xl text-sm leading-6 text-foreground/70">{project.description}</p>
-                </div>
-                <div className="shrink-0 border border-border px-3 py-2">
-                  <p className="text-xs uppercase tracking-[0.14em] text-foreground/35">Owner</p>
-                  <p className="mt-1 text-sm font-medium text-foreground">{project.owner}</p>
-                </div>
-              </div>
-            </header>
+          <section
+            key={project.slug}
+            className="border border-border bg-background ring-1 ring-ring/20 transition-colors hover:bg-foreground/[0.02]"
+          >
+            {(() => {
+              const projectPrototypes = prototypes.filter((prototype) => prototype.project === project.slug)
+              const readyVersions = projectPrototypes.filter((prototype) => prototype.status === 'ready').length
 
-            <div className="px-8 py-6 max-lg:px-6">
-              <Link
-                to={`/project/${project.slug}`}
-                className="inline-flex items-center text-sm font-medium text-foreground underline-offset-4 hover:underline"
-              >
-                Open project
-              </Link>
-            </div>
+              return (
+                <div className="flex flex-col gap-5 px-8 py-6 max-lg:px-6">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground/35">Project</p>
+                    <h2 className="mt-2 text-xl font-semibold tracking-tight text-foreground">{project.title}</h2>
+                    <p className="mt-3 max-w-2xl text-sm leading-6 text-foreground/70">{project.description}</p>
+                  </div>
+
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="text-sm text-foreground/55">
+                      {project.owner} · {projectPrototypes.length} version{projectPrototypes.length === 1 ? '' : 's'}
+                      {readyVersions > 0 ? ` · ${readyVersions} ready` : ''}
+                    </p>
+
+                    <Link to={`/project/${project.slug}`}>
+                      <Button variant="primary-small" showArrow={false}>
+                        Open project
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              )
+            })()}
           </section>
         ))}
       </section>
