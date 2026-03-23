@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router'
 import { docs } from '@content'
 import MarkdownBody from '../components/local/MarkdownBody'
+import { formatContentDate } from '../utils/formatContentDate'
 
 export default function DocPage() {
   const { slug } = useParams<{ slug: string }>()
@@ -17,6 +18,8 @@ export default function DocPage() {
     )
   }
 
+  const formattedDate = formatContentDate(doc.date)
+
   return (
     <main>
       <header className="mb-6">
@@ -27,6 +30,9 @@ export default function DocPage() {
         {doc.description && (
           <p className="mt-2 text-sm text-foreground/60">{doc.description}</p>
         )}
+        {formattedDate ? (
+          <p className="mt-3 text-sm text-foreground/50">Added {formattedDate}</p>
+        ) : null}
       </header>
       <article className="border border-border bg-background p-8 ring-1 ring-ring/20 max-lg:p-6">
         <MarkdownBody content={doc.body} />

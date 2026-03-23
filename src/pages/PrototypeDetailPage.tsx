@@ -2,6 +2,7 @@ import { useParams, Link } from 'react-router'
 import { Button } from 'gts-central-library'
 import { projects, prototypes } from '@content'
 import MarkdownBody from '../components/local/MarkdownBody'
+import { formatContentDate } from '../utils/formatContentDate'
 
 const STATUS_LABELS = { ready: 'Ready', draft: 'Draft', archived: 'Archived' }
 const STATUS_CLASSES = {
@@ -27,6 +28,7 @@ export default function PrototypeDetailPage() {
   }
 
   const { slug, status, description, body } = prototype
+  const formattedDate = formatContentDate(prototype.date)
 
   return (
     <main>
@@ -44,6 +46,9 @@ export default function PrototypeDetailPage() {
               <div className="mt-4 flex flex-wrap gap-3 text-xs text-foreground/55">
                 <span className="border border-border px-2 py-1">Project: {project.title}</span>
                 <span className="border border-border px-2 py-1">Owner: {project.owner}</span>
+                {formattedDate ? (
+                  <span className="border border-border px-2 py-1">Added: {formattedDate}</span>
+                ) : null}
               </div>
             ) : null}
           </div>

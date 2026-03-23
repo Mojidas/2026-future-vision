@@ -1,14 +1,8 @@
 import { Link, useParams } from 'react-router'
-import { Button } from 'gts-central-library'
 import { docs, projects, prototypes } from '@content'
 import MarkdownBody from '../components/local/MarkdownBody'
+import { formatContentDate } from '../utils/formatContentDate'
 
-const STATUS_LABELS = { ready: 'Ready', draft: 'Draft', archived: 'Archived' }
-const STATUS_CLASSES = {
-  ready: 'border-border text-foreground/80',
-  draft: 'border-border text-foreground/55',
-  archived: 'border-border text-foreground/40',
-}
 const STAGE_LABELS = {
   backlog: 'Backlog',
   'kicked-off': 'Kicked off',
@@ -46,14 +40,15 @@ export default function ProjectPage() {
       type: 'prototype' as const,
       slug: prototype.slug,
       title: prototype.name,
+      date: prototype.date,
       description: prototype.description,
       order: prototype.order,
-      status: prototype.status,
     })),
     ...projectDocs.map((doc) => ({
       type: 'doc' as const,
       slug: doc.slug,
       title: doc.title,
+      date: doc.date,
       description: doc.description,
       order: doc.order,
     })),
@@ -124,7 +119,7 @@ export default function ProjectPage() {
           {projectResources.map((resource) => (
             <article
               key={`${resource.type}-${resource.slug}`}
-              className="group relative flex flex-col gap-5 border-b border-border px-8 py-6 transition-colors last:border-b-0 hover:bg-foreground/3 max-lg:px-6 lg:flex-row lg:items-start lg:justify-between"
+              className="group relative border-b border-border px-8 py-6 transition-colors last:border-b-0 hover:bg-foreground/3 max-lg:px-6"
             >
               <Link
                 to={resource.type === 'prototype' ? `/prototype/${resource.slug}` : `/docs/${resource.slug}`}
@@ -137,11 +132,6 @@ export default function ProjectPage() {
                   <span className="border border-border px-2 py-1 text-xs font-medium text-foreground/55">
                     {resource.type === 'prototype' ? 'Prototype' : 'Doc'}
                   </span>
-                  {resource.type === 'prototype' ? (
-                    <span className={`border px-2 py-1 text-xs font-medium ${STATUS_CLASSES[resource.status]}`}>
-                      {STATUS_LABELS[resource.status]}
-                    </span>
-                  ) : null}
                 </div>
 
                 <div className="mt-3">
@@ -151,17 +141,12 @@ export default function ProjectPage() {
                   {resource.description ? (
                     <p className="mt-2 max-w-2xl text-sm leading-6 text-foreground/70">{resource.description}</p>
                   ) : null}
+                  {resource.date ? (
+                    <p className="mt-2 text-xs text-foreground/50">
+                      Added {formatContentDate(resource.date)}
+                    </p>
+                  ) : null}
                 </div>
-              </div>
-
-              <div className="relative z-20 flex shrink-0 gap-3 lg:self-center">
-                {resource.type === 'prototype' ? (
-                  <Link to={`/prototype/${resource.slug}/run`}>
-                    <Button variant="primary-small" showArrow={false}>
-                      Launch
-                    </Button>
-                  </Link>
-                ) : null}
               </div>
             </article>
           ))}

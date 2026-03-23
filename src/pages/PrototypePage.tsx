@@ -5,6 +5,12 @@ const PROTOTYPES: Record<string, React.LazyExoticComponent<() => React.ReactElem
   'jonny/v1': lazy(() => import('../prototypes/jonny/v1/index').then((m) => ({ default: m.PrototypeV1 }))),
   'jonny/v2': lazy(() => import('../prototypes/jonny/v2/index').then((m) => ({ default: m.PrototypeV2 }))),
   'jonny/v3': lazy(() => import('../prototypes/jonny/v3/index').then((m) => ({ default: m.PrototypeV3 }))),
+  'jonny/logo-sizing-baseline': lazy(() =>
+    import('../prototypes/jonny/logo-sizing-baseline/index').then((m) => ({ default: m.PrototypeLogoSizingBaseline })),
+  ),
+  'jonny/logo-position-editor': lazy(() =>
+    import('../prototypes/jonny/logo-position-editor/index').then((m) => ({ default: m.PrototypeLogoPositionEditor })),
+  ),
 }
 
 export default function PrototypePage() {
