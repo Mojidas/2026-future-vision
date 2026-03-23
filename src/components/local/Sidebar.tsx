@@ -3,6 +3,16 @@ import { useEffect } from 'react'
 import { prototypes, docs } from '@content'
 
 const sortedPrototypes = [...prototypes].sort((a, b) => a.order - b.order)
+
+const prototypesByUser = sortedPrototypes.reduce<Record<string, typeof sortedPrototypes>>(
+  (acc, p) => {
+    const username = p.slug.split('/')[0]
+    if (!acc[username]) acc[username] = []
+    acc[username].push(p)
+    return acc
+  },
+  {}
+)
 const sortedDocs = [...docs].sort((a, b) => a.order - b.order)
 
 const STATUS_DOT: Record<string, string> = {
@@ -73,11 +83,18 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
 
         <nav className="flex-1 py-2">
           <SectionLabel>Prototypes</SectionLabel>
-          {sortedPrototypes.map((p) => (
-            <NavItem key={p.slug} to={`/prototype/${p.slug}`} onClick={onClose}>
-              <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${STATUS_DOT[p.status]}`} />
-              {p.name}
-            </NavItem>
+          {Object.entries(prototypesByUser).map(([username, protos]) => (
+            <div key={username}>
+              <p className="px-3 pt-3 pb-1 text-xs font-medium text-foreground/30 select-none">
+                {username}
+              </p>
+              {protos.map((p) => (
+                <NavItem key={p.slug} to={`/prototype/${p.slug}`} onClick={onClose}>
+                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${STATUS_DOT[p.status]}`} />
+                  {p.name}
+                </NavItem>
+              ))}
+            </div>
           ))}
 
           <SectionLabel>Documentation</SectionLabel>

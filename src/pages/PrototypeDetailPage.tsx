@@ -11,8 +11,8 @@ const STATUS_CLASSES = {
 }
 
 export default function PrototypeDetailPage() {
-  const { name } = useParams<{ name: string }>()
-  const prototype = prototypes.find((p) => p.slug === name)
+  const { username, name } = useParams<{ username: string; name: string }>()
+  const prototype = prototypes.find((p) => p.slug === `${username}/${name}`)
 
   if (!prototype) {
     return (

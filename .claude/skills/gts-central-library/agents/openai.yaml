@@ -1,0 +1,4 @@
+interface:
+  display_name: "GTS Design System"
+  short_description: "Setup, tokens, and integration for gts-central-library"
+  default_prompt: "Use gts skill to integrate gts-central-library with correct token, style, and framework setup."

@@ -2,14 +2,15 @@ import { lazy, Suspense } from 'react'
 import { Link, useParams } from 'react-router'
 
 const PROTOTYPES: Record<string, React.LazyExoticComponent<() => React.ReactElement>> = {
-  v1: lazy(() => import('../prototypes/v1/index').then((m) => ({ default: m.PrototypeV1 }))),
-  v2: lazy(() => import('../prototypes/v2/index').then((m) => ({ default: m.PrototypeV2 }))),
-  v3: lazy(() => import('../prototypes/v3/index').then((m) => ({ default: m.PrototypeV3 }))),
+  'jonny/v1': lazy(() => import('../prototypes/jonny/v1/index').then((m) => ({ default: m.PrototypeV1 }))),
+  'jonny/v2': lazy(() => import('../prototypes/jonny/v2/index').then((m) => ({ default: m.PrototypeV2 }))),
+  'jonny/v3': lazy(() => import('../prototypes/jonny/v3/index').then((m) => ({ default: m.PrototypeV3 }))),
 }
 
 export default function PrototypePage() {
-  const { name } = useParams<{ name: string }>()
-  const Prototype = name ? PROTOTYPES[name] : undefined
+  const { username, name } = useParams<{ username: string; name: string }>()
+  const key = username && name ? `${username}/${name}` : undefined
+  const Prototype = key ? PROTOTYPES[key] : undefined
 
   return (
     <div className="min-h-screen bg-muted text-foreground">
@@ -23,7 +24,7 @@ export default function PrototypePage() {
         </Suspense>
       ) : (
         <div className="flex flex-col items-center justify-center min-h-screen gap-4">
-          <p className="text-foreground/60">Prototype &ldquo;{name}&rdquo; not found.</p>
+          <p className="text-foreground/60">Prototype &ldquo;{key}&rdquo; not found.</p>
           <Link to="/" className="text-sm text-foreground/70 hover:text-foreground underline">
             Back to Hub
           </Link>

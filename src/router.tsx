@@ -12,11 +12,11 @@ const router = createBrowserRouter([
     element: <AppLayout />,
     children: [
       { path: '/', element: <HomePage /> },
-      { path: '/prototype/:name', element: <PrototypeDetailPage /> },
+      { path: '/prototype/:username/:name', element: <PrototypeDetailPage /> },
       { path: '/docs/:slug', element: <DocPage /> },
     ],
   },
-  { path: '/prototype/:name/run', element: <PrototypePage /> },
+  { path: '/prototype/:username/:name/run', element: <PrototypePage /> },
 ])
 
 export default function Router() {

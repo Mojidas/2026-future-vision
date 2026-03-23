@@ -12,9 +12,9 @@ export default defineConfig({
     },
     prototypes: {
       name: 'Prototype',
-      pattern: 'prototypes/*.md',
+      pattern: 'prototypes/**/*.md',
       schema: s.object({
-        slug: s.path().transform((p) => p.split('/').pop() ?? p),
+        slug: s.path().transform((p) => p.split('/').slice(-2).join('/')),
         name: s.string(),
         description: s.string(),
         status: s.enum(['draft', 'ready', 'archived']),
