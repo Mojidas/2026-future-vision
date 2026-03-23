@@ -1,4 +1,5 @@
 ---
+project: mens-running
 title: User Journeys
 description: Key user flows for the project.
 order: 0.5

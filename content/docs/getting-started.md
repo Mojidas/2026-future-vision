@@ -1,4 +1,5 @@
 ---
+project: mens-running
 title: Getting Started
 description: How to add and manage prototypes in this template.
 order: 1

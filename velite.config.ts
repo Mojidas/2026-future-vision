@@ -15,9 +15,22 @@ export default defineConfig({
       pattern: 'prototypes/**/*.md',
       schema: s.object({
         slug: s.path().transform((p) => p.split('/').slice(-2).join('/')),
+        project: s.string(),
         name: s.string(),
         description: s.string(),
         status: s.enum(['draft', 'ready', 'archived']),
+        order: s.number(),
+        body: s.raw(),
+      }),
+    },
+    projects: {
+      name: 'Project',
+      pattern: 'projects/*.md',
+      schema: s.object({
+        slug: s.path().transform((p) => p.split('/').pop() ?? p),
+        title: s.string(),
+        owner: s.string(),
+        description: s.string(),
         order: s.number(),
         body: s.raw(),
       }),
@@ -27,6 +40,7 @@ export default defineConfig({
       pattern: 'docs/*.md',
       schema: s.object({
         slug: s.path().transform((p) => p.split('/').pop() ?? p),
+        project: s.string(),
         title: s.string(),
         description: s.string().optional(),
         order: s.number(),

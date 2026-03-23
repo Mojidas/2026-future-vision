@@ -1,6 +1,6 @@
 import { useParams, Link } from 'react-router'
 import { Button } from 'gts-central-library'
-import { prototypes } from '@content'
+import { projects, prototypes } from '@content'
 import MarkdownBody from '../components/local/MarkdownBody'
 
 const STATUS_LABELS = { ready: 'Ready', draft: 'Draft', archived: 'Archived' }
@@ -13,6 +13,7 @@ const STATUS_CLASSES = {
 export default function PrototypeDetailPage() {
   const { username, name } = useParams<{ username: string; name: string }>()
   const prototype = prototypes.find((p) => p.slug === `${username}/${name}`)
+  const project = prototype ? projects.find((entry) => entry.slug === prototype.project) : undefined
 
   if (!prototype) {
     return (
@@ -39,6 +40,12 @@ export default function PrototypeDetailPage() {
               {prototype.name}
             </h1>
             <p className="mt-3 text-sm text-foreground/70">{description}</p>
+            {project ? (
+              <div className="mt-4 flex flex-wrap gap-3 text-xs text-foreground/55">
+                <span className="border border-border px-2 py-1">Project: {project.title}</span>
+                <span className="border border-border px-2 py-1">Owner: {project.owner}</span>
+              </div>
+            ) : null}
           </div>
           <span className={`text-xs font-medium px-2 py-1 border shrink-0 ${STATUS_CLASSES[status]}`}>
             {STATUS_LABELS[status]}

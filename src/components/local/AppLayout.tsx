@@ -21,7 +21,7 @@ export default function AppLayout() {
         >
           <MenuIcon />
         </button>
-        <span className="text-sm font-bold text-foreground">Men&apos;s Running</span>
+        <span className="text-sm font-bold text-foreground">Prototype Playground</span>
       </header>
       )}
 

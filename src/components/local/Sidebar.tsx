@@ -1,25 +1,8 @@
 import { NavLink, useLocation } from 'react-router'
 import { useEffect } from 'react'
-import { prototypes, docs } from '@content'
+import { projects } from '@content'
 
-const sortedPrototypes = [...prototypes].sort((a, b) => a.order - b.order)
-
-const prototypesByUser = sortedPrototypes.reduce<Record<string, typeof sortedPrototypes>>(
-  (acc, p) => {
-    const username = p.slug.split('/')[0]
-    if (!acc[username]) acc[username] = []
-    acc[username].push(p)
-    return acc
-  },
-  {}
-)
-const sortedDocs = [...docs].sort((a, b) => a.order - b.order)
-
-const STATUS_DOT: Record<string, string> = {
-  ready: 'bg-foreground/60',
-  draft: 'bg-foreground/25',
-  archived: 'bg-foreground/15',
-}
+const sortedProjects = [...projects].sort((a, b) => a.order - b.order)
 
 function NavItem({ to, children, onClick }: { to: string; children: React.ReactNode; onClick?: () => void }) {
   return (
@@ -77,30 +60,15 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
             <p className="text-xs font-semibold tracking-[0.18em] uppercase text-foreground/40">
               adidas GTS
             </p>
-            <p className="text-sm font-bold text-foreground mt-0.5">Men&apos;s Running</p>
+            <p className="mt-0.5 text-sm font-bold text-foreground">Prototype Playground</p>
           </NavLink>
         </div>
 
         <nav className="flex-1 py-2">
-          <SectionLabel>Prototypes</SectionLabel>
-          {Object.entries(prototypesByUser).map(([username, protos]) => (
-            <div key={username}>
-              <p className="px-3 pt-3 pb-1 text-xs font-medium text-foreground/30 select-none">
-                {username}
-              </p>
-              {protos.map((p) => (
-                <NavItem key={p.slug} to={`/prototype/${p.slug}`} onClick={onClose}>
-                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${STATUS_DOT[p.status]}`} />
-                  {p.name}
-                </NavItem>
-              ))}
-            </div>
-          ))}
-
-          <SectionLabel>Documentation</SectionLabel>
-          {sortedDocs.map((d) => (
-            <NavItem key={d.slug} to={`/docs/${d.slug}`} onClick={onClose}>
-              {d.title}
+          <SectionLabel>Projects</SectionLabel>
+          {sortedProjects.map((project) => (
+            <NavItem key={project.slug} to={`/project/${project.slug}`} onClick={onClose}>
+              {project.title}
             </NavItem>
           ))}
         </nav>
