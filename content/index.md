@@ -1,18 +1,14 @@
 ---
-title: Men's Running Collection
+title: 2026 Future Vision
 ---
 
 ## What is this?
 
-Microsite for the **Men's Running Collection** — a focused prototype workspace to test PLP and PDP patterns before rollout to the main adidas site. Each prototype (v1, v2, v3) explores a different part of the funnel.
-
-## Project context
-
-We're iterating on the men's running shopping experience. The current PLP has high bounce and the PDP size step is a known drop-off point. This microsite lets us test new layouts and interactions in isolation, then compare against baseline metrics.
+A prototype workspace exploring future vision concepts for 2026. Each flow represents a distinct product experience designed to support the funding pitch.
 
 ## How it works
 
-Use the sidebar to jump between prototypes and documentation. Each prototype has an overview and design notes. Launch any prototype to interact with it directly.
+Use the sidebar to navigate between flows and documentation. Launch any prototype to interact with it directly.
 
 ## Stack
 
