@@ -60,3 +60,10 @@ Always run these checks before reporting done:
 2. `bun run build` — confirms TypeScript + build pass
 3. Confirm prototype files are in the correct version folder
 4. Summarize what changed and why
+
+## Cursor Cloud specific instructions
+
+- **Dev server**: `bun run dev` starts Vite on port 5000 (`0.0.0.0`). Velite content build runs automatically as a Vite plugin on startup and on markdown file changes.
+- **No external services needed** — pure frontend SPA with no databases, Docker, or backend APIs.
+- **bun** must be on `$PATH`; the update script ensures it is installed and sets `$BUN_INSTALL`/`$PATH`. If `bun` is missing at runtime, run `curl -fsSL https://bun.sh/install | bash` and re-source.
+- See `package.json` scripts for standard `dev`, `build`, `lint`, and `preview` commands.
