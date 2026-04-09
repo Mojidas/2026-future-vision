@@ -1,5 +1,4 @@
 ---
-project: jonny
 name: Flow 4 — Fast Track Sublimation & Factory Handover
 description: AOP product selection, artwork upload, roster input, and production-ready factory file output — a core 2026–2027 growth lever.
 status: draft

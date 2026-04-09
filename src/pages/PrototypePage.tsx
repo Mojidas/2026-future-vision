@@ -2,21 +2,15 @@ import { lazy, Suspense } from 'react'
 import { Link, useParams } from 'react-router'
 
 const PROTOTYPES: Record<string, React.LazyExoticComponent<() => React.ReactElement>> = {
-  'jonny/v1': lazy(() => import('../prototypes/jonny/v1/index').then((m) => ({ default: m.PrototypeV1 }))),
-  'jonny/v2': lazy(() => import('../prototypes/jonny/v2/index').then((m) => ({ default: m.PrototypeV2 }))),
-  'jonny/v3': lazy(() => import('../prototypes/jonny/v3/index').then((m) => ({ default: m.PrototypeV3 }))),
-  'jonny/logo-sizing-baseline': lazy(() =>
-    import('../prototypes/jonny/logo-sizing-baseline/index').then((m) => ({ default: m.PrototypeLogoSizingBaseline })),
-  ),
-  'jonny/logo-position-editor': lazy(() =>
-    import('../prototypes/jonny/logo-position-editor/index').then((m) => ({ default: m.PrototypeLogoPositionEditor })),
-  ),
+  'flow-1': lazy(() => import('../prototypes/flow-1/index')),
+  'flow-2': lazy(() => import('../prototypes/flow-2/index')),
+  'flow-3': lazy(() => import('../prototypes/flow-3/index')),
+  'flow-4': lazy(() => import('../prototypes/flow-4/index')),
 }
 
 export default function PrototypePage() {
-  const { username, name } = useParams<{ username: string; name: string }>()
-  const key = username && name ? `${username}/${name}` : undefined
-  const Prototype = key ? PROTOTYPES[key] : undefined
+  const { name } = useParams<{ name: string }>()
+  const Prototype = name ? PROTOTYPES[name] : undefined
 
   return (
     <div className="min-h-screen bg-muted text-foreground">
@@ -30,7 +24,7 @@ export default function PrototypePage() {
         </Suspense>
       ) : (
         <div className="flex flex-col items-center justify-center min-h-screen gap-4">
-          <p className="text-foreground/60">Prototype &ldquo;{key}&rdquo; not found.</p>
+          <p className="text-foreground/60">Prototype &ldquo;{name}&rdquo; not found.</p>
           <Link to="/" className="text-sm text-foreground/70 hover:text-foreground underline">
             Back to Hub
           </Link>

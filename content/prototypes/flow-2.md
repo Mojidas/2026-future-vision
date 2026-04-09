@@ -1,5 +1,4 @@
 ---
-project: jonny
 name: Flow 2 — Sport Configuration
 description: Team identity setup with sport-specific rule application — smart defaults, art placement logic, and compliance warnings.
 status: draft

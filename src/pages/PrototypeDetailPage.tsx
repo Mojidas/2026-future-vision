@@ -1,8 +1,7 @@
 import { useParams, Link } from 'react-router'
 import { Button } from 'gts-central-library'
-import { projects, prototypes } from '@content'
+import { prototypes } from '@content'
 import MarkdownBody from '../components/local/MarkdownBody'
-import { formatContentDate } from '../utils/formatContentDate'
 
 const STATUS_LABELS = { ready: 'Ready', draft: 'Draft', archived: 'Archived' }
 const STATUS_CLASSES = {
@@ -12,9 +11,8 @@ const STATUS_CLASSES = {
 }
 
 export default function PrototypeDetailPage() {
-  const { username, name } = useParams<{ username: string; name: string }>()
-  const prototype = prototypes.find((p) => p.slug === `${username}/${name}`)
-  const project = prototype ? projects.find((entry) => entry.slug === prototype.project) : undefined
+  const { name } = useParams<{ name: string }>()
+  const prototype = prototypes.find((p) => p.slug === name)
 
   if (!prototype) {
     return (
@@ -28,7 +26,6 @@ export default function PrototypeDetailPage() {
   }
 
   const { slug, status, description, body } = prototype
-  const formattedDate = formatContentDate(prototype.date)
 
   return (
     <main>
@@ -36,21 +33,12 @@ export default function PrototypeDetailPage() {
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-xs font-semibold tracking-[0.18em] uppercase text-foreground/40 mb-2">
-              Prototype
+              Flow
             </p>
             <h1 className="type-heading-lg font-bold text-3xl tracking-tight">
               {prototype.name}
             </h1>
             <p className="mt-3 text-sm text-foreground/70">{description}</p>
-            {project ? (
-              <div className="mt-4 flex flex-wrap gap-3 text-xs text-foreground/55">
-                <span className="border border-border px-2 py-1">Project: {project.title}</span>
-                <span className="border border-border px-2 py-1">Owner: {project.owner}</span>
-                {formattedDate ? (
-                  <span className="border border-border px-2 py-1">Added: {formattedDate}</span>
-                ) : null}
-              </div>
-            ) : null}
           </div>
           <span className={`text-xs font-medium px-2 py-1 border shrink-0 ${STATUS_CLASSES[status]}`}>
             {STATUS_LABELS[status]}

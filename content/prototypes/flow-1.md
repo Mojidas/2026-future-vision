@@ -1,5 +1,4 @@
 ---
-project: jonny
 name: Flow 1 — Partner Approval & Reorder
 description: Retailer dashboard for lead management, shareable design approval links, quoting, and one-click reorders.
 status: draft

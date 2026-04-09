@@ -1,8 +1,8 @@
 import { NavLink, useLocation } from 'react-router'
 import { useEffect } from 'react'
-import { projects } from '@content'
+import { prototypes } from '@content'
 
-const sortedProjects = [...projects].sort((a, b) => a.order - b.order)
+const sortedFlows = [...prototypes].sort((a, b) => a.order - b.order)
 
 function NavItem({ to, children, onClick }: { to: string; children: React.ReactNode; onClick?: () => void }) {
   return (
@@ -60,15 +60,15 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
             <p className="text-xs font-semibold tracking-[0.18em] uppercase text-foreground/40">
               adidas GTS
             </p>
-            <p className="mt-0.5 text-sm font-bold text-foreground">Prototype Playground</p>
+            <p className="mt-0.5 text-sm font-bold text-foreground">2026 Future Vision</p>
           </NavLink>
         </div>
 
         <nav className="flex-1 py-2">
-          <SectionLabel>Projects</SectionLabel>
-          {sortedProjects.map((project) => (
-            <NavItem key={project.slug} to={`/project/${project.slug}`} onClick={onClose}>
-              {project.title}
+          <SectionLabel>Flows</SectionLabel>
+          {sortedFlows.map((flow) => (
+            <NavItem key={flow.slug} to={`/prototype/${flow.slug}`} onClick={onClose}>
+              {flow.name}
             </NavItem>
           ))}
         </nav>

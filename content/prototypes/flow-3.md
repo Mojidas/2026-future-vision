@@ -1,5 +1,4 @@
 ---
-project: jonny
 name: Flow 3 — Freight Selection & Incentives
 description: Checkout freight mode selection designed to shift user behavior toward sea freight and improve margins.
 status: draft
