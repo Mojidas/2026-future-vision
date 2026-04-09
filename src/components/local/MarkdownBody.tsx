@@ -19,13 +19,13 @@ const components: Components = {
     <p className="text-sm text-foreground/80 leading-relaxed mb-4 last:mb-0">{children}</p>
   ),
   ul: ({ children }) => (
-    <ul className="mb-4 space-y-1.5 pl-4">{children}</ul>
+    <ul className="mb-4 space-y-1.5 pl-5 list-disc">{children}</ul>
   ),
   ol: ({ children }) => (
-    <ol className="mb-4 space-y-1.5 pl-4 list-decimal">{children}</ol>
+    <ol className="mb-4 space-y-1.5 pl-5 list-decimal">{children}</ol>
   ),
   li: ({ children }) => (
-    <li className="text-sm text-foreground/80 leading-relaxed before:content-['–'] before:mr-2 before:text-foreground/40">
+    <li className="text-sm text-foreground/80 leading-relaxed">
       {children}
     </li>
   ),

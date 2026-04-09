@@ -68,7 +68,7 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
           <SectionLabel>Flows</SectionLabel>
           {sortedFlows.map((flow) => (
             <NavItem key={flow.slug} to={`/prototype/${flow.slug}`} onClick={onClose}>
-              {flow.name}
+              {flow.name.replace(/^Flow \d+ — /, '')}
             </NavItem>
           ))}
         </nav>
